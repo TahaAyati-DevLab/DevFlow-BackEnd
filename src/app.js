@@ -8,6 +8,7 @@ const authRouter = require("./modules/auth/auth.route.js")
 const dashboardRouter = require("./modules/dashboard/dashboard.route.js")
 const categoryRouter = require("./modules/category/category.route.js")
 const taskRouter = require("./modules/task/task.route.js")
+const projectRouter = require("./modules/project/project.route.js")
 
 // Body Parsers
 app.use(express.json({ limit: "50mb" }))
@@ -27,6 +28,7 @@ app.use("/api/auth", authRouter)
 app.use("/api/dashboard", dashboardRouter)
 app.use("/api/category",categoryRouter)
 app.use("/api/task",taskRouter)
+app.use("/api/project",projectRouter)
 
 // Catch-all 404 handler for undefined routes or unsupported HTTP methods
 app.use((req, res) => {

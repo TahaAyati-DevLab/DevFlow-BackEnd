@@ -36,6 +36,11 @@ const projectSchema = new mongoose.Schema({
             }
         }
     ],
+    createdBy: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: "User",
+        required: true
+    },
     projectMember: [
         {
             type: mongoose.Schema.Types.ObjectId,
