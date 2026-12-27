@@ -12,4 +12,6 @@ const upload = multerStorage(
 
 router.route("/").get(auth, controller.allProject).post(auth, upload.array("files", 10), controller.createProject)
 
+router.get("/searchuser/:username",auth,controller.searchUser)
+
 module.exports = router
