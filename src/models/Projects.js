@@ -28,6 +28,10 @@ const projectSchema = new mongoose.Schema({
                 type: String,
                 required: true
             },
+            relativePath: {
+                type: String,
+                required: true
+            },
             fileSize: {
                 type: Number
             },

@@ -10,7 +10,7 @@ const upload = multerStorage(
 );
 
 
-router.route("/").get(auth, controller.allProject).post(auth, upload.array("files", 10), controller.createProject)
+router.route("/").get(auth, controller.allProject).post(auth, upload.array("files", 120), controller.createProject)
 
 router.get("/searchuser/:username",auth,controller.searchUser)
 router.get("/:id",auth,controller.getProject)
