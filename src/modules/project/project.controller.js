@@ -1,5 +1,7 @@
 const projectModel = require("./../../models/Projects.js")
 const userModel = require("./../../models/User.js")
+const path = require("path")
+const fs = require("fs")
 
 exports.allProject = async (req, res, next) => {
     try {
@@ -72,6 +74,54 @@ exports.getProject = async (req, res, next) => {
         }
 
         return res.status(200).json({ success: true, data: project })
+
+    } catch (err) {
+        next(err)
+    }
+}
+
+exports.ShowFile = async (req, res, next) => {
+    try {
+        const { projectID, fileID } = req.params
+
+        const project = await projectModel.findOne({
+            _id: projectID,
+            $or: [
+                { createdBy: req.user._id },
+                { projectMember: req.user._id }
+            ]
+        })
+
+        if (!project) {
+            return res.status(404).json({
+                success: false,
+                message: "Project not found"
+            })
+        }
+
+        // Find file inside project
+        const file = project.files.id(fileID)
+
+        if (!file) {
+            return res.status(404).json({
+                success: false,
+                message: "File not found"
+            })
+        }
+
+        // Resolve file path
+        const filePath = path.resolve(file.filePath)
+
+        // Check file existence
+        if (!fs.existsSync(filePath)) {
+            return res.status(404).json({
+                success: false,
+                message: "File does not exist on server"
+            })
+        }
+
+        // Display file in browser
+        return res.sendFile(filePath)
 
     } catch (err) {
         next(err)

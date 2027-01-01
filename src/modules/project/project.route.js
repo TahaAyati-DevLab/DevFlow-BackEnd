@@ -15,5 +15,6 @@ router.route("/").get(auth, controller.allProject).post(auth, upload.array("file
 router.get("/searchuser/:username",auth,controller.searchUser)
 router.get("/:id",auth,controller.getProject)
 
+router.get("/:projectID/files/:fileID", auth, controller.ShowFile)
 
 module.exports = router
