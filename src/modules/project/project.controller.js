@@ -3,7 +3,7 @@ const userModel = require("./../../models/User.js")
 
 exports.allProject = async (req, res, next) => {
     try {
-        const projects = await projectModel.find({ user: req.user._id })
+        const projects = await projectModel.find({ createdBy: req.user._id })
         if (!projects) {
             return res.status(404).json({ success: false, message: "Projects not found !!" })
         }
@@ -56,6 +56,23 @@ exports.searchUser = async (req, res, next) => {
             return res.status(404).json({ success: false, message: "User not found !!" })
         }
         return res.status(200).json({ success: true, data: user })
+    } catch (err) {
+        next(err)
+    }
+}
+
+exports.getProject = async (req, res, next) => {
+    try {
+        const projectID = req.params.id
+
+        const project = await projectModel.findOne({ _id: projectID, $or: [{ createdBy: req.user._id }, { projectMember: req.user._id }] }).populate("createdBy", "username email").populate("projectMember", "username email").populate("category", "title")
+
+        if (!project) {
+            return res.status(404).json({ success: false, message: "Project not found..." })
+        }
+
+        return res.status(200).json({ success: true, data: project })
+
     } catch (err) {
         next(err)
     }
