@@ -28,13 +28,22 @@ exports.createProject = async (req, res, next) => {
             return res.status(400).json({ success: false, message: "Project already exist !!" })
         }
 
-        const files = (req.files || []).map(file => ({
+        const relativePaths = JSON.parse(req.body.relativePaths || "[]")
+
+        if (relativePaths.length !== (req.files || []).length) {
+            return res.status(400).json({
+                success: false,
+                message: "Files and relative paths do not match"
+            })
+        }
+
+        const files = (req.files || []).map((file, index) => ({
             fileName: file.originalname,
             filePath: file.path,
+            relativePath: relativePaths[index],
             fileSize: file.size,
             mimeType: file.mimetype
         }))
-
         const project = await projectModel.create({
             title,
             description,
